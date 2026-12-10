@@ -24,6 +24,30 @@
           "value": "论文报告的五次模型中，矩阵阶数为四时首次出现推论 3 以外的额外 $1+x$ 因子。此题判定无迹对角产生模能否在这一情形给出自由的外代数模结构。"
         }
       },
+      "review": {
+        "boundary_cases": "Exterior degrees outside 0 through 15 vanish. In degree k, the denominator comes from degree k-5, with zero incoming space when k is less than five.",
+        "correspondence": {
+          "conclusion": "The positive question asks whether the whole traceless cohomology admits a graded free basis for the exterior algebra of the three-dimensional traceless diagonal space. The Lean declaration asserts freeness of its underlying module.",
+          "correspondence": "On degree k the right differential is (-1)^(5k) times the left differential, giving the same homogeneous kernels and images, with the same left action. Ordinary freeness implies graded freeness here by lifting a homogeneous basis modulo the nilpotent positive-degree ideal and comparing finite complex dimensions.",
+          "definitions": "Equations (2)–(3) project matrix units to the traceless subspace. Equation (16) uses the trace of the fifth exterior-matrix power on that subspace. Equation (68) gives the induced action of creation operators on cohomology.",
+          "hypotheses": "The ground field is C, the matrix size is four and the exterior degree of the supercharge is five. All terms in the creator matrix have degree one. Its trace power is odd and has square zero in characteristic zero.",
+          "reviewer": "site-review-UW5mV34QU7QDJQLH7DREFqav8ccJRliEmX1QPGw5sMw",
+          "scope": "The statement concerns the single admissible pair (5, 4) and the action of all traceless diagonal generators. Tierz gives the original question and numerical motivation. The pinned TrureTuring declaration supplies the disproof at that pair.",
+          "source_statement": "The frozen question is the (5, 4) specialization of the graded-module isomorphism proposed in Section 6.3, page 30, of arXiv:2604.27164v2. Equation (45) reports the numerical polynomial for this pair."
+        },
+        "dependencies": "The frozen target imports Mathlib for the special linear carrier, exterior algebras, induced algebra map, kernel, quotient and Module.Free. The separately submitted disproof imports the pinned TrureTuring module.",
+        "domains": "The creator indices are Fin 4. The two exterior algebras are built over C from the 15-dimensional traceless matrix space and its 3-dimensional traceless diagonal subspace.",
+        "evidence": {
+          "audit_sha256": "cd610ce7ef3deac2b553155a7a9418af0e2c0a607010f52bca36d747d00ff0ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca8b5a522ea623f5685b47800b2af1fbd3bd30436df65fe1c0a9417b777b8594"
+        },
+        "nonvacuity": "The admissible pair satisfies 5 ≤ 2·4−1. The reported polynomial in Equation (45) includes a nonzero degree-four term, and the pinned disproof uses a class in that degree.",
+        "preparer": "site-publication-9a043ce2bba318d6dcdb837626e388cafdc75644",
+        "reviewer": "site-review-UW5mV34QU7QDJQLH7DREFqav8ccJRliEmX1QPGw5sMw",
+        "source_sha256": "fb112f00f4afde1d4ca7aeb9d905344efa25e8cddf8b1d9a0d3adca31381bac0",
+        "target_digest": "08e435b7a88bcf400af6e4776df4555e9f141e2b4129e0b04cb1587aa0e6cd00"
+      },
       "source": {
         "authors": [
           "Miguel Tierz"
@@ -34,7 +58,7 @@
         "revision": "9a043ce2bba318d6dcdb837626e388cafdc75644",
         "sha256": "fb112f00f4afde1d4ca7aeb9d905344efa25e8cddf8b1d9a0d3adca31381bac0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "08e435b7a88bcf400af6e4776df4555e9f141e2b4129e0b04cb1587aa0e6cd00"
     }
   }
