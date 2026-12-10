@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trace constraint is defined on all matrix entries. The exterior grading has degrees zero through fifteen.",
+      "clause": "fixed-complex-domain",
+      "conclusion": "The definitions give the full traceless exterior algebra at size four as the ambient space of the target.",
+      "definitions": "The special linear carrier is the trace-zero subspace, and its exterior algebra is the traceless Fock space in the paper.",
+      "dependencies": "The target uses Mathlib special linear matrices and the exterior algebra construction over the same complex field.",
+      "hypotheses": "The coefficient field is the complex numbers. The trace-zero constraint is part of the carrier for every creator.",
+      "nonvacuity": "The carrier contains all twelve off-diagonal units and a three-dimensional traceless diagonal subspace.",
+      "quantifiers": "The index type Fin 4 fixes the matrix size while the complex ranges over all traceless matrices and every exterior degree.",
+      "scope_and_credit": "Tierz identifies the traceless one-particle space in Section 2.1 after Equations (2)–(3). The entry specializes it to size four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An off-diagonal unit is already traceless. Each diagonal unit loses one quarter of the identity, and the four projections sum to zero.",
+      "clause": "projected-creators",
+      "conclusion": "tierzCreatorVec is the trace projection on each matrix unit, whose image under ExteriorAlgebra.ι is the corresponding entry of the creator matrix.",
+      "definitions": "Matrix.single gives the matrix unit. The conditional scalar implements the Kronecker delta divided by four.",
+      "dependencies": "The Lean constructor uses Matrix.single, the identity matrix, and Mathlib trace identities before applying the generator map.",
+      "hypotheses": "Over C the identity has trace four, so subtracting its delta-scaled multiple makes every unit traceless.",
+      "nonvacuity": "The off-diagonal units survive projection. The diagonal projections span all diagonal matrices with zero trace.",
+      "quantifiers": "Both creator indices range independently over Fin 4, accounting for all sixteen entries of the creator matrix.",
+      "scope_and_credit": "The creation convention and trace subtraction come from Tierz Section 2.1, Equations (2)–(3), specialized at N = 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each power contribution has total exterior degree five, and terms with a repeated odd generator vanish.",
+      "clause": "quintic-supercharge",
+      "conclusion": "The target supercharge is the degree-five element given by the matrix trace of the fifth power of the traceless creator matrix.",
+      "definitions": "The generator map sends each projected matrix unit to degree one. The entries multiply in the exterior algebra.",
+      "dependencies": "Matrix.trace and the matrix power use the exterior algebra as their coefficient ring. The generator map supplies each entry.",
+      "hypotheses": "The exponent is fixed at the odd value five with 5 ≤ 2·4−1, so it is within the admissible range of the source.",
+      "nonvacuity": "The pair (5, 4) lies in the nonzero-supercharge range stated after Equation (15) and is computed in Equation (45).",
+      "quantifiers": "The matrix product sums over all size-four index chains. The trace sums the four diagonal entries of the fifth power.",
+      "scope_and_credit": "Tierz Theorem 2, Equation (16), identifies this supercharge after exact decoupling of the trace mode.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k < 5 there is no incoming boundary. For k > 10 the outgoing map has zero target because the highest exterior degree is fifteen.",
+      "clause": "differential-and-cohomology",
+      "conclusion": "For degree k the sign (-1)^(5k) relates right and left multiplication by Q. The two maps give identical homogeneous kernels and images and thus the same cohomology with its induced left action.",
+      "definitions": "The target takes the kernel of right multiplication by Q and quotients by its image restricted to that kernel.",
+      "dependencies": "The frozen Lean text proves degree-five homogeneity and square zero, then uses a linear-map kernel, codomain restriction and quotient.",
+      "hypotheses": "A homogeneous odd element squares to zero in the complex exterior algebra, so its image lies inside its kernel.",
+      "nonvacuity": "Equation (45) reports a positive degree-four BPS multiplicity, and the pinned declaration handles the degree-four obstruction on the traceless cohomology.",
+      "quantifiers": "On every homogeneous component E^k the differential goes to E^(k+5), with incoming boundaries from E^(k−5).",
+      "scope_and_credit": "Tierz Section 2.3 and Proposition 2 give the cohomological construction, and Theorem 2 identifies its traceless factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum of the four projected units is zero. A linear relation among them forces all four coefficients equal.",
+      "clause": "diagonal-algebra",
+      "conclusion": "The four projected diagonal generators span the three-dimensional diagonal hyperplane, so the ring is its exterior algebra.",
+      "definitions": "TierzDiagonal is the span of the projected diagonal units, and TierzDiagonalE is its complex exterior algebra.",
+      "dependencies": "Submodule.span keeps the diagonal space inside TierzTracelessV, so its subtype supplies the inclusion used by the action.",
+      "hypotheses": "Subtracting trace leaves a diagonal trace-zero matrix. Every diagonal trace-zero matrix is fixed by the trace projection.",
+      "nonvacuity": "Three independent diagonal generators remain, with the exterior algebra supported in degrees zero through three.",
+      "quantifiers": "The span ranges over all four diagonal matrix units after trace removal and all complex linear combinations of their projections.",
+      "scope_and_credit": "Tierz Section 6.3, page 30, identifies the N−1-dimensional traceless diagonal creation space. Here N is four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exterior unit acts as the identity. Degree-one creators raise degree by one and anticommute, with square zero.",
+      "clause": "left-diagonal-action",
+      "conclusion": "The induced action on the quotient is the source action by left wedge of traceless diagonal creation operators.",
+      "definitions": "The algebra map extends the diagonal subspace inclusion, and the module structure multiplies its image on the left.",
+      "dependencies": "ExteriorAlgebra.map, the ring-homomorphism module instance and the quotient module induce the action on B0.",
+      "hypotheses": "Right multiplication by Q commutes with left multiplication by associativity, so both cycles and boundaries are preserved.",
+      "nonvacuity": "The three independent traceless diagonal generators are included before forming cohomology, as required by the paper.",
+      "quantifiers": "Every element of the diagonal exterior algebra acts through the inclusion, including all exterior products of diagonal creators.",
+      "scope_and_credit": "Tierz Section 5, Equation (68), establishes the descent of left creation to cohomology. Section 6.3 restricts that action to the traceless diagonal creators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A free module here has finite rank since the exterior algebra is nonzero and the cohomology has finite dimension. Rank zero satisfies the equivalence with M equal to zero.",
+      "clause": "positive-freeness",
+      "conclusion": "Graded freeness implies ordinary freeness. If the underlying module is free of rank r, choose homogeneous lifts of a basis of B0/JB0, of complex dimension r. Nilpotence makes the lifts generate. The surjective map from the sum of r appropriately shifted copies of the exterior algebra has equal finite complex dimensions on both sides and is a graded isomorphism.",
+      "definitions": "A homogeneous free basis gives the graded tensor-product presentation. Module.Free expresses ordinary freeness over the same diagonal exterior algebra.",
+      "dependencies": "Module.Free is the only terminal predicate. The graded correspondence uses the native exterior grading, the induced quotient grading and the nilpotent positive-degree ideal.",
+      "hypotheses": "The algebra has degree-zero part C and a positive-degree ideal J with J^4 = 0. The cohomology is finite-dimensional over C.",
+      "nonvacuity": "The asserted existence is about the fixed cohomology module with its specified action. Replacing it by a numerical divisibility condition would omit its module structure.",
+      "quantifiers": "The source asks for one graded complex vector space M and an isomorphism of the whole graded module at the fixed pair.",
+      "scope_and_credit": "Tierz Section 6.3 proposes graded freeness. Equation (45) is numerical motivation. TrureTuring result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 proves the negation of the fixed positive target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca8b5a522ea623f5685b47800b2af1fbd3bd30436df65fe1c0a9417b777b8594",
+  "repository": "lean4human/L4H-20261210-062406-1B53-TierzTracelessBPSDiagonalFreenessQuinticSizeFour",
+  "reviewer_operation": "site-review-UW5mV34QU7QDJQLH7DREFqav8ccJRliEmX1QPGw5sMw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement fixes the admissible pair (5, 4) and asks for one isomorphism of the whole graded module. The clauses cover the complex domain, trace projection, creator matrix, quintic element, square-zero differential, cohomology, traceless diagonal space, induced left action and positive freeness assertion. Homogeneous left and right multiplication by the supercharge have the same cycles and boundaries. Finite dimension and the nilpotent positive-degree ideal give equivalence of ordinary and graded freeness for this module. Tierz proposes the isomorphism in Section 6.3, and the fixed TrureTuring declaration supplies its separate disproof at this pair.",
+  "source_digest": "fb112f00f4afde1d4ca7aeb9d905344efa25e8cddf8b1d9a0d3adca31381bac0",
+  "target_id": "proposition"
+}

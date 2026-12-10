@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All vector spaces are over $\\mathbb C$. Set $V=\\mathfrak{sl}_4(\\mathbb C)$, the vector space of trace-zero $4\\times4$ matrices, and $E=\\Lambda^\\bullet V$.",
+      "id": "fixed-complex-domain",
+      "lean_fragment": "abbrev TierzTracelessV := ↥(LieAlgebra.SpecialLinear.sl (Fin 4) ℂ)\nabbrev TierzTracelessE := ExteriorAlgebra ℂ TierzTracelessV",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For matrix units $E_{ij}$ and the identity matrix $I_4$, let\n$$\nu_{ij}=E_{ij}-\\tfrac{\\delta_{ij}}{4} I_4,\\qquad\nA_{ij}=\\iota(u_{ij}),\\qquad Q=\\operatorname{tr}(A^5),\n$$\nwhere $\\iota:V\\to E$ is the degree-one inclusion and the matrix power uses the exterior product.",
+      "id": "projected-creators",
+      "lean_fragment": "⟨Matrix.single i j 1 - (if i = j then (1 / 4 : ℂ) else 0) •\n    (1 : Matrix (Fin 4) (Fin 4) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_{ij}=\\iota(u_{ij}),\\qquad Q=\\operatorname{tr}(A^5),\n$$\nwhere $\\iota:V\\to E$ is the degree-one inclusion and the matrix power uses the exterior product.",
+      "id": "quintic-supercharge",
+      "lean_fragment": "fun i j => ExteriorAlgebra.ι ℂ (tierzCreatorVec i j)\n\n/-- The degree-five differential element. -/\nnoncomputable def tierzSupercharge : TierzTracelessE := Matrix.trace (tierzCreatorMatrix ^ 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree-five differential is $d(z)=Q\\wedge z$. Its square vanishes, and $B_0^\\bullet=\\ker d/\\operatorname{im}d$ carries the grading by exterior degree.",
+      "id": "differential-and-cohomology",
+      "lean_fragment": "noncomputable def TierzTracelessCohomology :=\n  TierzTracelessCycles ⧸ LinearMap.range tierzDifferentialToCycles",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The space $H=\\operatorname{span}_{\\mathbb C}\\{u_{11},u_{22},u_{33},u_{44}\\}$ is the three-dimensional space of traceless diagonal matrices.",
+      "id": "diagonal-algebra",
+      "lean_fragment": "Submodule.span ℂ (Set.range (fun i : Fin 4 => tierzCreatorVec i i))\nabbrev TierzDiagonalE := ExteriorAlgebra ℂ TierzDiagonal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $\\Lambda^\\bullet H$-action on cohomology is induced by left exterior multiplication through the inclusion $H\\hookrightarrow V$.",
+      "id": "left-diagonal-action",
+      "lean_fragment": "ExteriorAlgebra.map TierzDiagonal.subtype\nnoncomputable instance : Module TierzDiagonalE TierzTracelessE :=\n  tierzDiagonalInclusion.toRingHom.toModule",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does there exist a graded complex vector space $M$ and an isomorphism\n$$\nB_0^\\bullet \\cong \\Lambda^\\bullet H\\otimes_{\\mathbb C}M\n$$\nof graded $\\Lambda^\\bullet H$-modules, with the exterior algebra acting by left multiplication on the first tensor factor?",
+      "id": "positive-freeness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Module.Free TierzDiagonalE TierzTracelessCohomology",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a043ce2bba318d6dcdb837626e388cafdc75644",
+  "reading": {
+    "en": {
+      "contribution": "The target records the positive freeness assertion for the fixed case (5, 4). The pinned TrureTuring result supplies a formal disproof by ruling out freeness of the underlying diagonal exterior-algebra module.",
+      "credit": "Miguel Tierz poses the graded-module question in arXiv:2604.27164v2, Section 6.3, page 30, and reports the numerical quintic polynomial in Equation (45). TrureTuring supplies the refutation at the pinned revision.",
+      "motivation": "The reported quintic polynomial at size four has four factors of 1+x, two beyond Corollary 3. Tierz asks whether the traceless diagonal creators explain the extra factors through graded freeness of the traceless cohomology.",
+      "statement": "For $(p,N)=(5,4)$, is the traceless BPS cohomology $B_0^\\bullet$ free as a graded module over the exterior algebra $\\Lambda^\\bullet H$ of the traceless diagonal creation modes? Equivalently, does there exist a graded complex vector space $M$ and an isomorphism\n$$\nB_0^\\bullet \\cong \\Lambda^\\bullet H\\otimes_{\\mathbb C}M\n$$\nof graded $\\Lambda^\\bullet H$-modules, with the exterior algebra acting by left multiplication on the first tensor factor?",
+      "title": "Tierz’s diagonal freeness question for traceless BPS cohomology at (p, N) = (5, 4)"
+    },
+    "zh": {
+      "contribution": "本题固定超荷次数五和矩阵阶数四，登记正向自由性命题。TrureTuring 的固定声明否定同一对角外代数上底层模的自由性，因而也否定分次自由性。",
+      "credit": "Miguel Tierz 在 arXiv:2604.27164v2 第 6.3 节第 30 页提出分次模问题，并在式 (45) 报告该特例的数值多项式。此特例的形式化否证归于固定提交中的 TrureTuring 声明。",
+      "motivation": "论文报告的四阶五次模型 BPS 多项式有四个 1+x 因子，其中两个超出推论 3 保证的因子。Tierz 提出以无迹对角产生模上的分次自由性解释这些额外因子。",
+      "statement": "固定 $(p,N)=(5,4)$。无迹 BPS 上同调 $B_0^\\bullet$ 是否为无迹对角产生模的外代数 $\\Lambda^\\bullet H$ 上的自由分次模？等价地，是否存在分次复向量空间 $M$，使得\n$$\nB_0^\\bullet \\cong \\Lambda^\\bullet H\\otimes_{\\mathbb C}M\n$$\n作为分次 $\\Lambda^\\bullet H$-模同构，其中外代数在右侧通过左乘作用于第一张量因子？",
+      "title": "Tierz 的无迹 BPS 上同调对角自由性问题（p = 5，N = 4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062406-1B53-TierzTracelessBPSDiagonalFreenessQuinticSizeFour",
+  "review_scope": {
+    "boundary_cases": "Exterior degrees outside 0 through 15 vanish. In degree k, the denominator comes from degree k-5, with zero incoming space when k is less than five.",
+    "correspondence": {
+      "conclusion": "The positive question asks whether the whole traceless cohomology admits a graded free basis for the exterior algebra of the three-dimensional traceless diagonal space. The Lean declaration asserts freeness of its underlying module.",
+      "correspondence": "On degree k the right differential is (-1)^(5k) times the left differential, giving the same homogeneous kernels and images, with the same left action. Ordinary freeness implies graded freeness here by lifting a homogeneous basis modulo the nilpotent positive-degree ideal and comparing finite complex dimensions.",
+      "definitions": "Equations (2)–(3) project matrix units to the traceless subspace. Equation (16) uses the trace of the fifth exterior-matrix power on that subspace. Equation (68) gives the induced action of creation operators on cohomology.",
+      "hypotheses": "The ground field is C, the matrix size is four and the exterior degree of the supercharge is five. All terms in the creator matrix have degree one. Its trace power is odd and has square zero in characteristic zero.",
+      "reviewer": "site-review-UW5mV34QU7QDJQLH7DREFqav8ccJRliEmX1QPGw5sMw",
+      "scope": "The statement concerns the single admissible pair (5, 4) and the action of all traceless diagonal generators. Tierz gives the original question and numerical motivation. The pinned TrureTuring declaration supplies the disproof at that pair.",
+      "source_statement": "The frozen question is the (5, 4) specialization of the graded-module isomorphism proposed in Section 6.3, page 30, of arXiv:2604.27164v2. Equation (45) reports the numerical polynomial for this pair."
+    },
+    "dependencies": "The frozen target imports Mathlib for the special linear carrier, exterior algebras, induced algebra map, kernel, quotient and Module.Free. The separately submitted disproof imports the pinned TrureTuring module.",
+    "domains": "The creator indices are Fin 4. The two exterior algebras are built over C from the 15-dimensional traceless matrix space and its 3-dimensional traceless diagonal subspace.",
+    "nonvacuity": "The admissible pair satisfies 5 ≤ 2·4−1. The reported polynomial in Equation (45) includes a nonzero degree-four term, and the pinned disproof uses a class in that degree.",
+    "preparer": "site-publication-9a043ce2bba318d6dcdb837626e388cafdc75644",
+    "reviewer": "site-review-UW5mV34QU7QDJQLH7DREFqav8ccJRliEmX1QPGw5sMw",
+    "source_sha256": "fb112f00f4afde1d4ca7aeb9d905344efa25e8cddf8b1d9a0d3adca31381bac0",
+    "target_digest": "08e435b7a88bcf400af6e4776df4555e9f141e2b4129e0b04cb1587aa0e6cd00"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miguel Tierz"
+    ],
+    "locator": "arXiv:2604.27164v2, §6.3, p. 30, paragraphs on the traceless diagonal creation modes and the proposed graded-module isomorphism. Fixed case (p, N) = (5, 4).",
+    "path": "README.md",
+    "prior_credit": "Miguel Tierz identifies diagonal graded freeness as a possible explanation for the extra factors and reports the polynomial for (5, 4) in Eq. (45). TrureTuring’s pinned declaration supplies the refutation for this case by ruling out even ungraded freeness.",
+    "revision": "9a043ce2bba318d6dcdb837626e388cafdc75644",
+    "sha256": "fb112f00f4afde1d4ca7aeb9d905344efa25e8cddf8b1d9a0d3adca31381bac0"
+  },
+  "source_digest": "fb112f00f4afde1d4ca7aeb9d905344efa25e8cddf8b1d9a0d3adca31381bac0",
+  "sources": {
+    "README.md": {
+      "sha256": "fb112f00f4afde1d4ca7aeb9d905344efa25e8cddf8b1d9a0d3adca31381bac0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Definitions adapted from the pinned TrureTuring statement of the quintic case.\n\n/-- The source's complex space of traceless matrices. -/\nabbrev TierzTracelessV := ↥(LieAlgebra.SpecialLinear.sl (Fin 4) ℂ)\nabbrev TierzTracelessE := ExteriorAlgebra ℂ TierzTracelessV\n\n/-- The traceless part of the matrix-unit creator. -/\nnoncomputable def tierzCreatorVec (i j : Fin 4) : TierzTracelessV :=\n  ⟨Matrix.single i j 1 - (if i = j then (1 / 4 : ℂ) else 0) •\n    (1 : Matrix (Fin 4) (Fin 4) ℂ), by\n    change Matrix.trace (Matrix.single i j (1 : ℂ) -\n      (if i = j then (1 / 4 : ℂ) else 0) • (1 : Matrix (Fin 4) (Fin 4) ℂ)) = 0\n    by_cases h : i = j\n    · subst j\n      simp only [Matrix.trace_sub, Matrix.trace_single_eq_same,\n        Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin]\n      norm_num\n    · simp only [if_neg h, zero_smul, sub_zero, Matrix.trace_single_eq_of_ne i j (1 : ℂ) h]⟩\n\n/-- The actual traceless creator matrix. -/\nnoncomputable def tierzCreatorMatrix : Matrix (Fin 4) (Fin 4) TierzTracelessE :=\n  fun i j => ExteriorAlgebra.ι ℂ (tierzCreatorVec i j)\n\n/-- The degree-five differential element. -/\nnoncomputable def tierzSupercharge : TierzTracelessE := Matrix.trace (tierzCreatorMatrix ^ 5)\n\nvariable {U : Type*} [AddCommGroup U] [Module ℂ U]\nprivate theorem tierzOddInvolute {a : ExteriorAlgebra ℂ U}\n    (ha : a ∈ ExteriorAlgebra.exteriorPower ℂ 5 U) : CliffordAlgebra.involute a = -a :=\n  CliffordAlgebra.involute_eq_of_mem_odd\n    (Submodule.mem_iSup_of_mem ⟨5, by decide⟩ ha)\nprivate theorem tierzOddComm (a : ExteriorAlgebra ℂ U)\n    (ha : a ∈ ExteriorAlgebra.exteriorPower ℂ 5 U) (x : ExteriorAlgebra ℂ U) :\n    x * a = a * CliffordAlgebra.involute x := by\n  induction x using ExteriorAlgebra.induction with\n  | algebraMap r => rw [AlgHom.commutes, Algebra.commutes]\n  | ι v =>\n    have hoa : a ∈ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ U) 1 :=\n      Submodule.mem_iSup_of_mem ⟨5, by decide⟩ ha\n    have hov := CliffordAlgebra.ι_mem_evenOdd_one (0 : QuadraticForm ℂ U) v\n    have h := CliffordAlgebra.map_mul_map_eq_neg_of_isOrtho_of_mem_evenOdd_one\n      (QuadraticMap.Isometry.id (0 : QuadraticForm ℂ U))\n      (QuadraticMap.Isometry.id (0 : QuadraticForm ℂ U))\n      (fun _ _ => .all _ _) (ExteriorAlgebra.ι ℂ v) a hov hoa\n    simpa only [CliffordAlgebra.map_id,AlgHom.id_apply,neg_mul,\n      CliffordAlgebra.involute_ι,mul_neg] using h\n  | mul x y hx hy => rw [map_mul, mul_assoc, hy, ← mul_assoc, hx, mul_assoc]\n  | add x y hx hy => rw [map_add, add_mul, hx, hy, mul_add]\nprivate theorem tierzOddSquare (a : ExteriorAlgebra ℂ U)\n    (ha : a ∈ ExteriorAlgebra.exteriorPower ℂ 5 U) : a * a = 0 := by\n  have h := tierzOddComm a ha a\n  have ht := tierzOddInvolute ha\n  rw [ht, mul_neg] at h\n  have h2 : (2 : ℂ) • (a * a) = 0 := by\n    rw [two_smul]\n    exact eq_neg_iff_add_eq_zero.mp h\n  exact (smul_eq_zero.mp h2).resolve_left (by norm_num)\n\nprivate theorem tierzMatrixPowerHom (n : ℕ) (i j : Fin 4) :\n    (tierzCreatorMatrix ^ n) i j ∈ ExteriorAlgebra.exteriorPower ℂ n TierzTracelessV := by\n  induction n generalizing i j with\n  | zero =>\n    by_cases h : i = j\n    · simp only [pow_zero, Matrix.one_apply, if_pos h]\n      exact Submodule.algebraMap_mem (R := ℂ) 1\n    · simp only [pow_zero, Matrix.one_apply, if_neg h]\n      exact Submodule.zero_mem _\n  | succ n ih =>\n    rw [pow_succ, Matrix.mul_apply]\n    apply Submodule.sum_mem\n    intro k hk\n    change _ ∈\n      LinearMap.range (ExteriorAlgebra.ι ℂ : TierzTracelessV →ₗ[ℂ] TierzTracelessE) ^ (n + 1)\n    rw [pow_succ]\n    exact Submodule.mul_mem_mul (ih i k) (LinearMap.mem_range_self _ _)\nprivate theorem tierzSuperchargeHom : tierzSupercharge ∈ ExteriorAlgebra.exteriorPower ℂ 5 TierzTracelessV := by\n  change Matrix.trace (tierzCreatorMatrix ^ 5) ∈ _\n  rw [Matrix.trace]\n  exact Submodule.sum_mem _ (fun i _ => tierzMatrixPowerHom 5 i i)\nprivate theorem tierzSuperchargeSq : tierzSupercharge * tierzSupercharge = 0 :=\n  tierzOddSquare tierzSupercharge tierzSuperchargeHom\n/-- The span of all four traceless diagonal creators. -/\nnoncomputable def TierzDiagonal : Submodule ℂ TierzTracelessV :=\n  Submodule.span ℂ (Set.range (fun i : Fin 4 => tierzCreatorVec i i))\nabbrev TierzDiagonalE := ExteriorAlgebra ℂ TierzDiagonal\n/-- The exterior algebra map induced by the diagonal inclusion. -/\nnoncomputable def tierzDiagonalInclusion : TierzDiagonalE →ₐ[ℂ] TierzTracelessE :=\n  ExteriorAlgebra.map TierzDiagonal.subtype\nnoncomputable instance : Module TierzDiagonalE TierzTracelessE :=\n  tierzDiagonalInclusion.toRingHom.toModule\n/-- Right multiplication by the source's differential element. -/\nnoncomputable def tierzDifferential : TierzTracelessE →ₗ[TierzDiagonalE] TierzTracelessE where\n  toFun x := x * tierzSupercharge\n  map_add' x y := add_mul x y tierzSupercharge\n  map_smul' r x := mul_assoc (tierzDiagonalInclusion r) x tierzSupercharge\n/-- The cycles of the degree-five traceless complex. -/\nnoncomputable def TierzTracelessCycles : Submodule TierzDiagonalE TierzTracelessE :=\n  LinearMap.ker tierzDifferential\n/-- The square-zero differential with its codomain restricted to cycles. -/\nnoncomputable def tierzDifferentialToCycles :\n    TierzTracelessE →ₗ[TierzDiagonalE] TierzTracelessCycles :=\n  tierzDifferential.codRestrict TierzTracelessCycles (fun x => by\n    change (x * tierzSupercharge) * tierzSupercharge = 0\n    rw [mul_assoc, tierzSuperchargeSq, mul_zero])\n/-- The cohomology of the traceless complex, carrying the diagonal action. -/\nnoncomputable def TierzTracelessCohomology :=\n  TierzTracelessCycles ⧸ LinearMap.range tierzDifferentialToCycles\nnoncomputable instance : AddCommGroup TierzTracelessCohomology :=\n  inferInstanceAs (AddCommGroup (TierzTracelessCycles ⧸ LinearMap.range tierzDifferentialToCycles))\nnoncomputable instance : Module TierzDiagonalE TierzTracelessCohomology :=\n  inferInstanceAs (Module TierzDiagonalE\n    (TierzTracelessCycles ⧸ LinearMap.range tierzDifferentialToCycles))\n\n/-- Freeness of the traceless cohomology as a module over the diagonal exterior algebra. -/\ndef wishpool_target_prop : Prop :=\n  Module.Free TierzDiagonalE TierzTracelessCohomology\n",
+    "state": "preparing",
+    "target_digest": "08e435b7a88bcf400af6e4776df4555e9f141e2b4129e0b04cb1587aa0e6cd00"
+  },
+  "target_id": "proposition"
+}
