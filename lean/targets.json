@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062406-1B53-TierzTracelessBPSDiagonalFreenessQuinticSizeFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $(p,N)=(5,4)$, is the traceless BPS cohomology $B_0^\\bullet$ free as a graded module over the exterior algebra $\\Lambda^\\bullet H$ of the traceless diagonal creation modes? Equivalently, does there exist a graded complex vector space $M$ and an isomorphism\n$$\nB_0^\\bullet \\cong \\Lambda^\\bullet H\\otimes_{\\mathbb C}M\n$$\nof graded $\\Lambda^\\bullet H$-modules, with the exterior algebra acting by left multiplication on the first tensor factor?",
+          "title": "Tierz’s diagonal freeness question for traceless BPS cohomology at (p, N) = (5, 4)",
+          "value": "An answer determines whether the traceless diagonal modes yield a free exterior-algebra module in the first quintic size for which the paper reports an extra factor of $1+x$ beyond Corollary 3."
+        },
+        "zh": {
+          "statement": "固定 $(p,N)=(5,4)$。无迹 BPS 上同调 $B_0^\\bullet$ 是否为无迹对角产生模的外代数 $\\Lambda^\\bullet H$ 上的自由分次模？等价地，是否存在分次复向量空间 $M$，使得\n$$\nB_0^\\bullet \\cong \\Lambda^\\bullet H\\otimes_{\\mathbb C}M\n$$\n作为分次 $\\Lambda^\\bullet H$-模同构，其中外代数在右侧通过左乘作用于第一张量因子？",
+          "title": "Tierz 的无迹 BPS 上同调对角自由性问题（p = 5，N = 4）",
+          "value": "论文报告的五次模型中，矩阵阶数为四时首次出现推论 3 以外的额外 $1+x$ 因子。此题判定无迹对角产生模能否在这一情形给出自由的外代数模结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Miguel Tierz"
+        ],
+        "locator": "arXiv:2604.27164v2, §6.3, p. 30, paragraphs on the traceless diagonal creation modes and the proposed graded-module isomorphism. Fixed case (p, N) = (5, 4).",
+        "path": "README.md",
+        "prior_credit": "Miguel Tierz identifies diagonal graded freeness as a possible explanation for the extra factors and reports the polynomial for (5, 4) in Eq. (45). TrureTuring’s pinned declaration supplies the refutation for this case by ruling out even ungraded freeness.",
+        "revision": "9a043ce2bba318d6dcdb837626e388cafdc75644",
+        "sha256": "fb112f00f4afde1d4ca7aeb9d905344efa25e8cddf8b1d9a0d3adca31381bac0"
+      },
+      "state": "preparing",
+      "target_digest": "08e435b7a88bcf400af6e4776df4555e9f141e2b4129e0b04cb1587aa0e6cd00"
+    }
+  }
 }
